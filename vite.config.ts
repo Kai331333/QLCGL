@@ -7,7 +7,8 @@ import { defineConfig } from 'vite'
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
-  base:'QLCGL',
+  // GitHub Pages project site: https://<user>.github.io/QLCGL/
+  base: process.env.GITHUB_PAGES === 'true' ? '/QLCGL/' : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
